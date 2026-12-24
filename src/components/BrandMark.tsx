@@ -27,7 +27,7 @@ export function BrandMark({ className = 'h-6 w-6' }: { className?: string }) {
         className={`inline-flex items-center justify-center overflow-hidden bg-[#0f1012] ${SHAPE_CLASS[LOGO_SHAPE]} ${className}`}
       >
         <img
-          src={CUSTOM_LOGO_URL}
+          src='/logo.webp'
           alt="KrowTech logo"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
