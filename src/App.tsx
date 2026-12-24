@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { BrandLogoProvider } from './components/BrandMark';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { ContactAndFooter, type ServiceChoice } from './components/ContactAndFooter';
 import { HeroSection } from './components/HeroSection';
-import { LogoEditorModal } from './components/LogoEditorModal';
 import { Navbar } from './components/Navbar';
 import { ServicesSection } from './components/ServicesSection';
 import { StudioAndTeamSection } from './components/StudioAndTeamSection';
@@ -12,7 +10,6 @@ import { PROJECTS, type ProjectItem } from './data/krowtechData';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [logoEditorOpen, setLogoEditorOpen] = useState(false);
   const [preferredService, setPreferredService] = useState<ServiceChoice>('Web Development');
   const [prefillNote, setPrefillNote] = useState('');
 
@@ -46,37 +43,29 @@ export default function App() {
   };
 
   return (
-    <BrandLogoProvider>
-      <div className="min-h-screen bg-[#08090a] text-[#f2f3f5]">
-        <Navbar onStartProject={scrollToContact} />
+    <div className="min-h-screen bg-[#08090a] text-[#f2f3f5]">
+      <Navbar onStartProject={scrollToContact} />
 
-        <main id="main-content">
-          <HeroSection
-            onStartProject={scrollToContact}
-            onInspectProject={setSelectedProject}
-          />
-          <WorkSection onSelectProject={setSelectedProject} />
-          <ServicesSection />
-          <StudioAndTeamSection />
-          <ContactAndFooter
-            preferredService={preferredService}
-            prefillNote={prefillNote}
-            onOpenLogoEditor={() => setLogoEditorOpen(true)}
-          />
-        </main>
-
-        <CaseStudyModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          onNavigate={handleNavigateModal}
-          onDiscussSimilar={handleDiscussSimilar}
+      <main id="main-content">
+        <HeroSection
+          onStartProject={scrollToContact}
+          onInspectProject={setSelectedProject}
         />
-
-        <LogoEditorModal
-          open={logoEditorOpen}
-          onClose={() => setLogoEditorOpen(false)}
+        <WorkSection onSelectProject={setSelectedProject} />
+        <ServicesSection />
+        <StudioAndTeamSection />
+        <ContactAndFooter
+          preferredService={preferredService}
+          prefillNote={prefillNote}
         />
-      </div>
-    </BrandLogoProvider>
+      </main>
+
+      <CaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onNavigate={handleNavigateModal}
+        onDiscussSimilar={handleDiscussSimilar}
+      />
+    </div>
   );
 }

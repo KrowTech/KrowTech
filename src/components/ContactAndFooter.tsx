@@ -14,7 +14,6 @@ export type ServiceChoice = (typeof SERVICE_OPTIONS)[number];
 interface ContactAndFooterProps {
   preferredService: ServiceChoice;
   prefillNote: string;
-  onOpenLogoEditor: () => void;
 }
 
 interface SubmittedDraft {
@@ -27,7 +26,6 @@ interface SubmittedDraft {
 export function ContactAndFooter({
   preferredService,
   prefillNote,
-  onOpenLogoEditor,
 }: ContactAndFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -394,16 +392,9 @@ export function ContactAndFooter({
             </nav>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-6 text-[13px] text-[#7c8391]">
-            <p>© 2026 KrowTech. All rights reserved.</p>
-            <button
-              type="button"
-              onClick={onOpenLogoEditor}
-              className="cursor-pointer transition-colors hover:text-[#d1d5db]"
-            >
-              Customize logo
-            </button>
-          </div>
+          <p className="mt-10 border-t border-white/[0.07] pt-6 text-[13px] text-[#7c8391]">
+            © 2026 KrowTech. All rights reserved.
+          </p>
         </div>
       </footer>
     </>
