@@ -1,4 +1,3 @@
-cat << 'EOF' > .github/workflows/deploy.yml
 name: Deploy Vite to GitHub Pages
 
 on:
