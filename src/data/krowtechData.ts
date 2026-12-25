@@ -52,6 +52,8 @@ export const FILTER_OPTIONS: { id: FilterCategory; label: string }[] = [
   { id: 'digital', label: 'Digital Solutions' },
 ];
 
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'data-flow',
@@ -63,7 +65,7 @@ export const PROJECTS: ProjectItem[] = [
     primaryService: 'Digital Solutions',
     year: '2026',
     format: 'Concept Study',
-    image: '/src/assets/images/proj_data_flow_1797913262286.jpg',
+    image: assetUrl('src/assets/images/proj_data_flow_1797913262286.jpg'),
     alt: 'Layered smoked glass panels with subtle indigo edge lighting representing structured data flows',
     summary: 'A calm operations dashboard designed to make dense metrics easy to scan.',
     overview:
@@ -86,7 +88,7 @@ export const PROJECTS: ProjectItem[] = [
     primaryService: 'UI/UX Design',
     year: '2026',
     format: 'Concept Study',
-    image: '/src/assets/images/proj_noir_interiors_1797913262001.jpg',
+    image: assetUrl('src/assets/images/proj_noir_interiors_1797913262001.jpg'),
     alt: 'Minimalist dark living room with charred oak walls, linen sofa, and travertine table',
     summary: 'An editorial digital experience for a contemporary interior architecture studio.',
     overview:
@@ -109,7 +111,7 @@ export const PROJECTS: ProjectItem[] = [
     primaryService: 'Web Development',
     year: '2026',
     format: 'Concept Study',
-    image: '/src/assets/images/proj_mono_objects_1797913263354.jpg',
+    image: assetUrl('src/assets/images/proj_mono_objects_1797913263354.jpg'),
     alt: 'Matte black ceramic vessel, brushed aluminum lamp, and smoked glass carafe on dark slate plinth',
     summary: 'A streamlined storefront built for tactile modern homeware and lighting.',
     overview:
@@ -132,7 +134,7 @@ export const PROJECTS: ProjectItem[] = [
     primaryService: 'UI/UX Design',
     year: '2026',
     format: 'Concept Study',
-    image: '/src/assets/images/proj_studio_forma_1797913262931.jpg',
+    image: assetUrl('src/assets/images/proj_studio_forma_1797913262931.jpg'),
     alt: 'Architectural design studio workspace at dusk overlooking city lights',
     summary: 'A digital identity and portfolio platform for an independent creative practice.',
     overview:
@@ -155,7 +157,7 @@ export const PROJECTS: ProjectItem[] = [
     primaryService: 'Web Development',
     year: '2026',
     format: 'Concept Study',
-    image: '/src/assets/images/proj_arcadia_group_1797913262179.jpg',
+    image: assetUrl('src/assets/images/proj_arcadia_group_1797913262179.jpg'),
     alt: 'Minimalist corporate glass and steel headquarters architecture at blue hour twilight',
     summary: 'A structured corporate website built to communicate credibility and precision.',
     overview:
@@ -178,7 +180,7 @@ export const PROJECTS: ProjectItem[] = [
     primaryService: 'Digital Solutions',
     year: '2026',
     format: 'Concept Study',
-    image: '/src/assets/images/proj_future_form_1797913263970.jpg',
+    image: assetUrl('src/assets/images/proj_future_form_1797913263970.jpg'),
     alt: 'Sculptural matte dark obsidian and brushed titanium curved ribbons with subtle cool rim lighting',
     summary: 'An interactive web exploration blending restrained motion and technical craft.',
     overview:

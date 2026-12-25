@@ -8,7 +8,7 @@ import { useState } from 'react';
  *    `export const CUSTOM_LOGO_URL = `${import.meta.env.BASE_URL}logo.png`;`
  * 3. Biarkan `''` untuk memakai emblem SVG bawaan.
  */
-export const CUSTOM_LOGO_URL = '';
+export const CUSTOM_LOGO_URL = `${import.meta.env.BASE_URL}logo.webp`;
 const LOGO_FIT: 'contain' | 'cover' = 'contain';
 const LOGO_SHAPE: 'rounded' | 'square' | 'circle' = 'rounded';
 
@@ -27,7 +27,7 @@ export function BrandMark({ className = 'h-6 w-6' }: { className?: string }) {
         className={`inline-flex items-center justify-center overflow-hidden bg-[#0f1012] ${SHAPE_CLASS[LOGO_SHAPE]} ${className}`}
       >
         <img
-          src='/logo.webp'
+          src={CUSTOM_LOGO_URL}
           alt="KrowTech logo"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
